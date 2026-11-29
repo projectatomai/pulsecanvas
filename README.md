@@ -18,6 +18,8 @@ Free app · Open source, public domain (Unlicense) · Two Mac editions · Beat-a
 
 <sub>Cover: conceptual campaign artwork. The interface images below are real app screenshots.</sub>
 
+Want to help build, test, or document the app? Read the [contribution guide](CONTRIBUTING.md).
+
 ## Give your music something to look like
 
 A tunnel that pulls you into the next drop. Liquid folds that ripple with the rhythm. A field of glowing particles that comes alive as the track builds.
