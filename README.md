@@ -126,7 +126,7 @@ The app is free, and its source is open and in the public domain (Unlicense); se
 Requires **macOS 14 or later**, a Metal-capable Mac, [Python 3](https://www.python.org/downloads/macos/), [CMake](https://cmake.org/download/), and [Xcode](https://developer.apple.com/xcode/resources/) with the Metal toolchain. The current build has been checked on Apple silicon with Xcode 27 and Swift 6.4. The bundled ProjectM engine is built from the included source.
 
 ```sh
-git clone https://github.com/protomota/pulsecanvas.git
+git clone https://github.com/projectatomai/pulsecanvas.git
 cd pulsecanvas
 ./scripts/build-app.sh
 open "build/PulseCanvas Studio.app"
@@ -170,7 +170,7 @@ Third-party code, dependencies and assets keep their own terms. The Unlicense on
 
 ## A Project ATOM project. Supported by people.
 
-If PulseCanvas helps you make something you love, share the project, [send feedback](https://projectatom.ai/apps?app=pulsecanvas#feedback), or leave a rating. Your feedback helps Protomota keep building. Every feature and export stays free.
+If PulseCanvas helps you make something you love, share the project, [send feedback](https://projectatom.ai/apps?app=pulsecanvas#feedback), or leave a rating. Your feedback helps the PulseCanvas team keep building. Every feature and export stays free.
 
 [Website](https://pulsecanvas.ai/) · [Support](https://pulsecanvas.ai/support/) · [public domain (Unlicense)](LICENSE)
 

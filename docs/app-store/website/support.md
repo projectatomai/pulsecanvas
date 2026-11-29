@@ -13,7 +13,7 @@ PulseCanvas Studio requires an Apple silicon Mac running macOS 14 or later. It i
 
 For a blank ProjectM effect, try a native visualizer and send the displayed effect name, app version, macOS version and Mac model with your report. For export problems, include the canvas size/frame rate and exact message. Do not send passwords or private credentials. Music/project files are optional; send them only if you want support to inspect them and have permission to share them.
 
-[Send feedback or report a bug](https://protomota.com/apps?app=pulsecanvas#feedback).
+[Send feedback or report a bug](https://projectatom.ai/apps?app=pulsecanvas#feedback).
 
 [Privacy policy](https://pulsecanvas.si/privacy/).
 

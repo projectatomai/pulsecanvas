@@ -6,7 +6,7 @@ Current PulseCanvas first-party code is covered by the MIT License. The official
 
 - [Source archive for version 1.0.0](https://pulsecanvas.si/source/PulseCanvas-1.0.0-source.tar.gz)
 - [SHA-256 checksums](https://pulsecanvas.si/source/source-SHA256.txt)
-- [Application repository](https://github.com/protomota/pulsecanvas)
+- [Application repository](https://github.com/projectatomai/pulsecanvas)
 
 The archive contains application source, the exact ProjectM and vendor source snapshot, shaders/resources, build scripts, Xcode configuration, and license notices. See `BUILD.txt` in the archive for rebuilding. Apple distribution credentials are not included; use your own signing configuration for a signed build. The portable development build supports rebuilding without an Apple distribution certificate.
 

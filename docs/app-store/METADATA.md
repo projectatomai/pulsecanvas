@@ -35,7 +35,7 @@ WATCH FULL SCREEN. EXPORT UP TO 4K60.
 Present one visualizer or your Studio timeline full screen. Export an MP4 with the soundtrack included in wide, phone, portrait, landscape or square formats. Wide 4K is 3840×2160; phone 4K is 2160×3840; square is 2160×2160. Frame rates go up to 60 fps.
 
 COMPLETELY FREE
-No subscriptions, in-app purchases or paid features. Use PulseCanvas Studio freely for personal projects or commercial video work. Source code is available on GitHub: https://github.com/protomota/pulsecanvas
+No subscriptions, in-app purchases or paid features. Use PulseCanvas Studio freely for personal projects or commercial video work. Source code is available on GitHub: https://github.com/projectatomai/pulsecanvas
 
 Requires an Apple silicon Mac running macOS 14 or later. Projects save settings and soundtrack references; audio files are not embedded. Use music and other material you have permission to use.
 
@@ -51,7 +51,7 @@ Help includes a permanent Rate on the App Store link using Apple's action=write-
 
 Save project/Open project use native panels. Imported audio uses a read-only security-scoped bookmark for reopening; missing access triggers a locate-file prompt. All features are free. No audio recording, account, advertising, tracking or user-file upload.
 
-First-party source is available under the MIT License; third-party terms apply only to components actually bundled in this edition. Official app use, including commercial video creation, is allowed. Application license and edition notes are available in Legal & Credits. Source: https://github.com/protomota/pulsecanvas .
+First-party source is available under the MIT License; third-party terms apply only to components actually bundled in this edition. Official app use, including commercial video creation, is allowed. Application license and edition notes are available in Legal & Credits. Source: https://github.com/projectatomai/pulsecanvas .
 
 
 Review contact: real reachable name/email/phone must be provided by Account Holder or verified account contact; do not invent or publish a private account email as the support address.
