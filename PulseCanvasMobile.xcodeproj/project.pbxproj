@@ -856,21 +856,6 @@
 			"knownRegions" = (
 				"en",
 				"Base",
-				"da",
-				"de",
-				"es",
-				"fr",
-				"it",
-				"ja",
-				"ko",
-				"nb",
-				"nl",
-				"pt-BR",
-				"sv",
-				"tr",
-				"vi",
-				"zh-Hans",
-				"zh-Hant",
 			);
 			"mainGroup" = "0D6E4079E36703EBD37C0072";
 			"productRefGroup" = "0A3E27B8CA818264D75C8D81";

@@ -1,11 +1,9 @@
 # PulseCanvas interface localization
 
-The shared [Xcode string catalog](../../Localization/Localizable.xcstrings) uses
-English as its source language. It includes Danish, Dutch, French, German,
-Italian, Japanese, Korean, Norwegian Bokmål, Brazilian Portuguese, Spanish,
-Swedish, Turkish, Vietnamese, and both Simplified and Traditional Chinese. This
-matches [Apple's 16-language list](https://support.apple.com/en-gb/121115) for
-Mac, iPhone, and iPad. PulseCanvas also bundles the full set on visionOS.
+The shared [Xcode string catalog](../../Localization/Localizable.xcstrings) ships
+only the English interface on Mac, iPhone/iPad, and visionOS. Keep its stable
+keys and English formatting and plural entries; don't format, translate, or
+filter imported or user-authored text based on the interface language.
 
 Use SwiftUI's localized label initializers and `String(localized:)` for
 messages built in controllers. Use full sentences for interpolated messages.
@@ -21,5 +19,4 @@ control labels are looked up dynamically by their stable English keys.
 
 To preview, select **App Language** under **Product → Scheme → Edit Scheme →
 Run → Options** in Xcode. Check onboarding, Studio, Radio, export dialogs and
-Settings at a small window size. Review long translations and count labels at
-both one and several items.
+Settings at a small window size. Review count labels at both one and several items and confirm the interface stays English when the device prefers another language.
