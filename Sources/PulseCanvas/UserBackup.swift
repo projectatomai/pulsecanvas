@@ -24,13 +24,7 @@ enum UserBackup {
         "PulseCanvas.radio.favoriteSongs.v1", "PulseCanvas.radio.favoriteSongsOnly.v1",
         "PulseCanvas.radio.station", "PulseCanvas.radio.bars", "PulseCanvas.radio.volume",
         "PulseCanvas.radio.catalogURL", "PulseCanvas.radio.personalCatalog.v1", "PulseCanvas.radio.personalActive.v1",
-        "PulseCanvas.videoFormat.v1", "PulseCanvas.presentationMatchAspect.v1", "PulseCanvas.onboarding.completed.v1",
-        "PulseCanvas.engagement.successfulVideoSaves.v1", "PulseCanvas.engagement.firstVideoSaved.v1",
-        "PulseCanvas.engagement.firstExportThanksShown.v1", "PulseCanvas.engagement.firstExportReviewRequested.v1",
-        "PulseCanvas.engagement.clickedActions.v1", "PulseCanvas.engagement.thanksPresentedSave.v2",
-        "PulseCanvas.engagement.lastSuccessfulSaveID.v1", "PulseCanvas.engagement.radioSessions.v1",
-        "PulseCanvas.engagement.radioThanksShown.v1", "PulseCanvas.engagement.thanksPresentedRadioSession.v2",
-        "PulseCanvas.engagement.supportPresentedAt.v1", "PulseCanvas.engagement.supportOptedOut.v1"
+        "PulseCanvas.videoFormat.v1", "PulseCanvas.presentationMatchAspect.v1", "PulseCanvas.onboarding.completed.v1"
     ]
 
     struct File: Codable, Sendable {

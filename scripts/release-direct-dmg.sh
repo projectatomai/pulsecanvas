@@ -2,9 +2,19 @@
 # Local direct-download packaging; does not publish or submit an App Store build.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# Notarize with an existing notarytool Keychain profile, or with an App Store Connect API key
+# from APPLE_API_KEY (private key path), APPLE_API_KEY_ID and APPLE_API_ISSUER (pass "api-key").
 profile="${1:-${NOTARYTOOL_PROFILE:-}}"
 resume="${2:-}"
-[[ -n "$profile" && ( -z "$resume" || "$resume" == --resume ) ]] || { echo 'Usage: scripts/release-direct-dmg.sh EXISTING_NOTARYTOOL_KEYCHAIN_PROFILE [--resume]' >&2; exit 1; }
+[[ -n "$profile" && ( -z "$resume" || "$resume" == --resume ) ]] || { echo 'Usage: scripts/release-direct-dmg.sh EXISTING_NOTARYTOOL_KEYCHAIN_PROFILE|api-key [--resume]' >&2; exit 1; }
+if [[ "$profile" == api-key ]]; then
+  : "${APPLE_API_KEY:?Set the App Store Connect private key path.}"
+  : "${APPLE_API_KEY_ID:?Set the App Store Connect key ID.}"
+  : "${APPLE_API_ISSUER:?Set the App Store Connect issuer ID.}"
+  notary_credentials=(--key "$APPLE_API_KEY" --key-id "$APPLE_API_KEY_ID" --issuer "$APPLE_API_ISSUER")
+else
+  notary_credentials=(--keychain-profile "$profile")
+fi
 identity="${DEVELOPER_ID_APPLICATION:-Developer ID Application: Protomota, LLC (22HV69L32T)}"
 python="${DMG_PYTHON:-$PWD/.build/dmg-tools/bin/python}"
 [[ -x "$python" ]] || { echo 'Prepare Python 3.12 build tools as documented in packaging/macos/README.md.' >&2; exit 1; }
@@ -31,7 +41,7 @@ if [[ "$resume" == --resume ]] && codesign --verify --strict "$image" && \
 else
   codesign --force --timestamp --sign "$identity" "$image"
 fi
-xcrun notarytool submit "$image" --keychain-profile "$profile" --wait --output-format json > "${image%.dmg}.notarization.json"
+xcrun notarytool submit "$image" "${notary_credentials[@]}" --wait --output-format json > "${image%.dmg}.notarization.json"
 "$python" - "${image%.dmg}.notarization.json" <<'PY'
 import json, sys
 result = json.load(open(sys.argv[1]))

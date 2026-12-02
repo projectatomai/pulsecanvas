@@ -12,7 +12,6 @@ import CryptoKit
     let studio = StudioStore()
     let radio: RadioController
     let exporter = SocialExportController()
-    let engagement = CreatorEngagement.shared
     let library = ProjectMPresets.shared
     @Published var loading = false
     @Published var message: String?

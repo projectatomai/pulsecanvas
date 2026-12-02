@@ -1,6 +1,6 @@
 # PulseCanvas onboarding
 
-The first launch opens five onboarding pages in the main app surface on macOS,
+The first launch opens four onboarding pages in the main app surface on macOS,
 iPhone/iPad (including Duo), and visionOS. It never opens a sheet or popup.
 Completing or skipping saves `PulseCanvas.onboarding.completed.v1` locally.
 Settings includes “Welcome to PulseCanvas Studio”, matching Jotley’s
@@ -11,10 +11,10 @@ owned project/editor models. The direct Mac edition uses the same shared view.
 2. Visualizers: library, categories, hearts, palettes, motion and Chaos.
 3. Studio: soundtrack, scene assignments and bars.
 4. Play and share: full-screen viewing and platform-specific export instructions;
-   Vision teaches immersion.
-5. Support: Share PulseCanvas and App Store rating, with a separate finish
-   button. Support actions never complete or gate onboarding. There is no tip
-   or payment option anywhere in the app.
+   Vision teaches immersion. Its Start creating button finishes onboarding.
+
+Onboarding has no rating, sharing, feedback or support page (removed 2026-12-02).
+There is no tip or payment option anywhere in the app.
 
 ## Design and artwork
 
@@ -30,7 +30,7 @@ page transitions. Controls and step status have accessibility identifiers.
 The header uses the original violet octagon branding from
 `assets/app-icon/PulseCanvas-Octagon.png`, not an SF Symbol substitute.
 
-The five illustrations ship as true RGBA PNGs under
+The four illustrations ship as true RGBA PNGs under
 `Sources/PulseCanvas/Resources/Onboarding/`. Created with the built-in imagegen
 tool, then edited with `transparent_background: true`. No background color or
 edge mask is applied in the app. Original draft JPEGs stay in the ignored local
@@ -44,7 +44,6 @@ glass, brushed metal details, soft cinematic lighting, no text or logos:
   a small heart.
 - studio: four glass scene blocks along a glowing waveform with a beat playhead.
 - share: landscape, portrait and square visual canvases with an upward arrow.
-- support: ceramic coffee cup, translucent star and heart, musical steam.
 
 Final edit prompt: remove the entire dark backdrop and floor; preserve the
 central objects, composition, warm light, particles and details; keep glows with
@@ -53,11 +52,10 @@ opaque haze, baked checkerboard or text.
 
 ## Local verification
 
-All four Xcode app targets build locally. `scripts/test-creator-engagement.sh`
-checks the support links and engagement rules in both Store and direct modes. `PulseCanvasOnboardingUITests` covers five pages,
+All four Xcode app targets build locally. `PulseCanvasOnboardingUITests` covers four pages,
 Back, finish, replay from Settings, skipping, landscape, larger text and the
 absence of scroll views. Screenshot capture
-uses Debug-only `-PCOnboardingQA -PCOnboardingStep 0…4`; fixture launches using the
+uses Debug-only `-PCOnboardingQA -PCOnboardingStep 0…3`; fixture launches using the
 existing QA flags bypass first launch unless onboarding QA is explicitly enabled.
 
 Screenshots and local simulator results live in ignored `build/onboarding-review`.

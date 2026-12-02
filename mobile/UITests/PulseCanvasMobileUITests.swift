@@ -365,8 +365,8 @@ final class PulseCanvasMobileUITests: XCTestCase {
         }
     }
 
-    /// Settings shows the About credit, Rate on the App Store and Get support, with screenshots of each part.
-    @MainActor func testSettingsShowsRatingSupportAndCredit() {
+    /// Settings has no rating, feedback, support or more-apps rows.
+    @MainActor func testSettingsHasNoRatingFeedbackOrSupportRows() {
         let app = XCUIApplication()
         app.launchArguments = ["-PCMobileQA"]
         app.launch()
@@ -374,16 +374,16 @@ final class PulseCanvasMobileUITests: XCTestCase {
         XCTAssertTrue(actions.waitForExistence(timeout: 60))
         actions.tap()
         app.buttons["Settings"].tap()
-        XCTAssertTrue(app.staticTexts["A Project ATOM project"].waitForExistence(timeout: 10))
-        attachSettings(app, name: "Settings about")
-        let rate = app.buttons["settingsRatePulseCanvas"]
-        for _ in 0..<12 where !rate.isHittable { app.swipeUp(velocity: .slow) }
-        XCTAssertTrue(rate.isHittable)
-        XCTAssertTrue(rate.label.contains("Rate on the App Store"))
-        let support = app.buttons["settingsTechnicalSupport"]
-        for _ in 0..<4 where !support.isHittable { app.swipeUp(velocity: .slow) }
-        XCTAssertTrue(support.label.contains("Get support"))
-        attachSettings(app, name: "Settings support")
+        XCTAssertTrue(app.buttons["settingsWelcomePulseCanvas"].waitForExistence(timeout: 10))
+        attachSettings(app, name: "Settings top")
+        for _ in 0..<12 { app.swipeUp(velocity: .slow) }
+        for identifier in ["settingsRatePulseCanvas", "settingsFeedbackPulseCanvas", "settingsTechnicalSupport"] {
+            XCTAssertFalse(app.buttons[identifier].exists, identifier)
+        }
+        for label in ["Rate on the App Store", "Send Feedback", "Get support", "More Free Apps from Project ATOM"] {
+            XCTAssertFalse(app.buttons[label].exists, label)
+        }
+        attachSettings(app, name: "Settings bottom")
     }
 
     @MainActor private func attachSettings(_ app: XCUIApplication, name: String) {
@@ -405,10 +405,10 @@ final class PulseCanvasMobileUITests: XCTestCase {
         let app = XCUIApplication()
         XCUIDevice.shared.orientation = landscape ? .landscapeLeft : .portrait
         defer { XCUIDevice.shared.orientation = .portrait }
-        app.launchArguments = ["-PCMobileQA", "-PCOnboardingQA", "-PCOnboardingStep", "4"]
+        app.launchArguments = ["-PCMobileQA", "-PCOnboardingQA", "-PCOnboardingStep", "3"]
         app.launch()
         XCTAssertTrue(app.buttons["onboardingContinue"].waitForExistence(timeout: 30))
-        XCTAssertTrue(app.otherElements["onboardingProgress"].label.contains("Step 5 of 5"))
+        XCTAssertTrue(app.otherElements["onboardingProgress"].label.contains("Step 4 of 4"))
         app.buttons["onboardingContinue"].tap()
         let library = app.buttons["mobileLibraryButton"]
         XCTAssertTrue(library.waitForExistence(timeout: 30))
@@ -447,9 +447,9 @@ final class PulseCanvasMobileUITests: XCTestCase {
             welcome.tap()
             let progress = app.otherElements["onboardingProgress"]
             XCTAssertTrue(progress.waitForExistence(timeout: 10))
-            XCTAssertTrue(progress.label.contains("Step 1 of 5"))
+            XCTAssertTrue(progress.label.contains("Step 1 of 4"))
             app.buttons["onboardingContinue"].tap()
-            XCTAssertTrue(progress.label.contains("Step 2 of 5"))
+            XCTAssertTrue(progress.label.contains("Step 2 of 4"))
             app.buttons["onboardingSkip"].tap()
             XCTAssertTrue(library.waitForExistence(timeout: 30))
         }

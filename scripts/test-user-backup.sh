@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-output='/Volumes/Expand/Codex Media/PulseCanvas Studio/Development/user-backup-20261110'
+output='/Volumes/Expand/Scratch/pulsecanvas/user-backup'
 [[ -d '/Volumes/Expand' ]] || { echo 'Expand is not mounted.' >&2; exit 1; }
 mkdir -p "$output/tmp"
 export TMPDIR="$output/tmp"

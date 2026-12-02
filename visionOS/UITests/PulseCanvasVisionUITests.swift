@@ -28,10 +28,10 @@ final class PulseCanvasVisionUITests: XCTestCase {
         add(shot)
     }
 
-    @MainActor func testSupportReplaysOnboardingFromTheBeginningEachTime() {
-        let app = launch(["-PCOnboardingQA", "-PCOnboardingStep", "4"])
+    @MainActor func testInfoReplaysOnboardingFromTheBeginningEachTime() {
+        let app = launch(["-PCOnboardingQA", "-PCOnboardingStep", "3"])
         XCTAssertTrue(app.buttons["onboardingContinue"].waitForExistence(timeout: 30))
-        XCTAssertTrue(app.otherElements["onboardingProgress"].label.contains("Step 5 of 5"))
+        XCTAssertTrue(app.otherElements["onboardingProgress"].label.contains("Step 4 of 4"))
         app.buttons["onboardingContinue"].tap()
         for _ in 0..<2 {
             let settings = app.buttons["visionInfoButton"]
@@ -42,8 +42,8 @@ final class PulseCanvasVisionUITests: XCTestCase {
             welcome.tap()
             let progress = app.otherElements["onboardingProgress"]
             XCTAssertTrue(progress.waitForExistence(timeout: 10))
-            XCTAssertTrue(progress.label.contains("Step 1 of 5"))
-            XCTAssertFalse(app.buttons["closeVisionInfoButton"].exists, "Support must close before full-screen onboarding")
+            XCTAssertTrue(progress.label.contains("Step 1 of 4"))
+            XCTAssertFalse(app.buttons["closeVisionInfoButton"].exists, "Info must close before full-screen onboarding")
             let replayShot = app.screenshot()
             let replayAttachment = XCTAttachment(screenshot: replayShot)
             replayAttachment.name = "Replayed-onboarding-first-screen"
@@ -52,7 +52,7 @@ final class PulseCanvasVisionUITests: XCTestCase {
             XCTAssertFalse(app.buttons["visionInfoButton"].isHittable, "The editor must be covered while onboarding is visible")
             XCTAssertTrue(app.buttons["onboardingContinue"].isHittable, "Replay actions must fit the spatial window")
             app.staticTexts["onboardingTitle"].swipeLeft()
-            let secondPage = expectation(for: NSPredicate(format: "label BEGINSWITH %@", "Step 2 of 5"), evaluatedWith: progress)
+            let secondPage = expectation(for: NSPredicate(format: "label BEGINSWITH %@", "Step 2 of 4"), evaluatedWith: progress)
             wait(for: [secondPage], timeout: 5)
             app.buttons["onboardingSkip"].tap()
         }
@@ -72,7 +72,7 @@ final class PulseCanvasVisionUITests: XCTestCase {
         let page = app.staticTexts["onboardingTitle"]
         XCTAssertTrue(page.exists)
         func expectStep(_ step: Int) {
-            let change = expectation(for: NSPredicate(format: "label BEGINSWITH %@", "Step \(step) of 5"), evaluatedWith: progress)
+            let change = expectation(for: NSPredicate(format: "label BEGINSWITH %@", "Step \(step) of 4"), evaluatedWith: progress)
             wait(for: [change], timeout: 5)
             XCTAssertTrue(app.buttons["onboardingContinue"].isHittable)
         }
@@ -82,18 +82,18 @@ final class PulseCanvasVisionUITests: XCTestCase {
         expectStep(2)
         page.swipeRight()
         expectStep(1)
-        for step in 2...5 { page.swipeLeft(); expectStep(step) }
-        XCTAssertTrue(app.buttons["onboardingRate"].isHittable)
+        for step in 2...4 { page.swipeLeft(); expectStep(step) }
+        XCTAssertFalse(app.buttons["onboardingRate"].exists)
         page.swipeLeft()
-        expectStep(5)
+        expectStep(4)
         let attachment = XCTAttachment(screenshot: app.screenshot())
-        attachment.name = "Vision-onboarding-swipe-to-support"
+        attachment.name = "Vision-onboarding-swipe-to-last-page"
         attachment.lifetime = .keepAlways
         add(attachment)
         page.swipeRight()
-        expectStep(4)
+        expectStep(3)
         app.buttons["onboardingContinue"].tap()
-        expectStep(5)
+        expectStep(4)
         app.buttons["onboardingContinue"].tap()
         XCTAssertTrue(app.buttons["playPauseButton"].waitForExistence(timeout: 90))
     }
@@ -475,21 +475,16 @@ final class PulseCanvasVisionUITests: XCTestCase {
         appStoreCaptureMark("end")
     }
 
-    @MainActor func testInfoOffersRatingsSharingFeedbackAndCredits() throws {
+    @MainActor func testInfoHasNoRatingFeedbackOrSupportActions() throws {
         let app = launch()
         _ = waitForSoundtrack(app)
         app.buttons["visionInfoButton"].tap()
-        for action in ["visionSupportReview", "visionSupportShare", "visionSupportFeedback"] {
-            XCTAssertTrue(app.buttons[action].waitForExistence(timeout: 10), "Missing support action: \(action)")
-            XCTAssertTrue(app.buttons[action].isHittable)
-        }
-        XCTAssertTrue(app.staticTexts["Free software.\nSupported by people."].exists)
-        if ProcessInfo.processInfo.environment["PULSECANVAS_CAPTURE_APPSTORE"] == "1" {
-            appStoreCaptureMark("vision-support"); Thread.sleep(forTimeInterval: 25)
+        XCTAssertTrue(app.buttons["settingsWelcomePulseCanvas"].waitForExistence(timeout: 10))
+        for action in ["visionSupportReview", "visionSupportShare", "visionSupportFeedback", "visionSupportApps"] {
+            XCTAssertFalse(app.buttons[action].exists, "Unexpected support action: \(action)")
         }
         app.buttons["Legal & Credits"].tap()
-        XCTAssertTrue(app.staticTexts["A Project ATOM project"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.links["Source code on GitHub"].exists)
+        XCTAssertTrue(app.links["Source code on GitHub"].waitForExistence(timeout: 10))
         app.buttons["closeVisionInfoButton"].tap()
         XCTAssertTrue(app.buttons["playPauseButton"].waitForExistence(timeout: 10))
     }

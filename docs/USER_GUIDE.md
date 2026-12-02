@@ -148,17 +148,9 @@ In the **Visualizers** tab, **Use at playhead** assigns the current design and i
 
 Each Studio card has a dice button beside its visualizer shuffle. The dice rolls the same shared appearance settings as the visual-style inspector, keeping the chosen visualizer. Both shuffle and dice restart and play the card's audio section. All sections using that visualizer share the updated style. Cards are wider to fit the name and separate controls on one row.
 
-## Ratings, sharing & support
+## No prompts
 
-In the App Store edition, the second successful MP4 save schedules one built-in Apple StoreKit review request, after the saved-video confirmation (about 11 seconds) and when the app is active with no other sheet or full-screen presentation. It does not depend on opening or dismissing the support screen. Apple decides whether to display its sheet; the API has no effect in TestFlight. Failed or canceled exports don't count, and the first save doesn't request a review. The save count and request history survive relaunch. Multiple editor windows count each successful export only once.
-
-Open **Help (?) → Ratings, sharing & support** at any time to see the styled screen. Each action remembers its button click locally on this Mac and displays a checkmark. Clicking Rate opens Apple's write-review page. These marks do not establish that a review, share or feedback submission was completed; Apple supplies no review-completion callback. **Reset saved clicks** clears only those marks. It leaves your projects, soundtrack, favorites, export count and Apple's review-request history intact. It cannot force Apple's rating sheet to appear or reset Apple's display limits.
-
-The Creators/direct-download edition shows its styled reminder after five saved videos or Radio sessions, then at most once a week until you choose Don't show again or click all five actions: Rate, Send Feedback, Share, Open a Support Ticket and More Free Apps. The saved checkmark means the button was clicked, not that a review, share or feedback submission was completed. About/More Information still opens the screen manually. The reminder has two buttons: **Later** hides it for now, and it can return a week later after another export or eligible Radio session; **Don't show again** stops it from ever opening on its own (About/More Information still opens it). Reset saved clicks clears the checkmarks but keeps a Don't show again choice.
-
-Radio never asks while it plays: about four seconds after the listener leaves their fourth Radio session, once the editor is back (out of full screen) and the app is active with no other sheet open. The Creators edition shows the styled screen ("Thanks for listening") until any one support action has been clicked; without a click, later Radio sessions can ask again, once per session. The App Store edition makes its one Apple review request there if an export hasn't already made it, so it never asks Apple twice. The Radio session count survives relaunch. The App Store edition never automatically presents this custom review/support sheet; [Apple requires its supplied review API](https://developer.apple.com/app-store/review/guidelines/#ratings-and-reviews).
-
-PulseCanvas has no tips, purchases or paid support. Support tickets are free, and all features stay free regardless of clicks.
+PulseCanvas never opens a rating request, support card, feedback form, sharing nag or promotion on its own, on any platform. There are no feedback, support or more-apps buttons in the app. All features are free, with no tips, purchases or account.
 
 ## Radio and favorite songs
 

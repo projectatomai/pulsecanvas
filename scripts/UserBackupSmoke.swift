@@ -70,7 +70,8 @@ import ZIPFoundation
         let archive = try UserBackup.readZIP(zipURL, workspace: root.appendingPathComponent("Unpacked"))
         try require(archive.files.map(\.sha256) == jsonArchive.files.map(\.sha256), "ZIP lost files or metadata")
         let preferences = try UserBackup.preferenceValues(archive)
-        try require(preferences["APIKey"] == nil && preferences["nativeTips.hasSupportedDevelopment.v1"] == nil, "Export leaked private settings")
+        try require(preferences["APIKey"] == nil && preferences["nativeTips.hasSupportedDevelopment.v1"] == nil
+            && preferences["PulseCanvas.engagement.clickedActions.v1"] == nil, "Export leaked private settings")
         try require(archive.files.count == 5, "Incomplete file collection: \(archive.files.map(\.path))")
         try require(!String(decoding: data, as: UTF8.self).contains("DO-NOT-EXPORT"), "Credential leaked")
         let exportedProject = try JSONSerialization.jsonObject(with: archive.files.first { $0.path.hasSuffix("Backup-current.pulsecanvas") }!.data) as! [String: Any]

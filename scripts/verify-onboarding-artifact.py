@@ -13,7 +13,7 @@ resources = app / "Contents/Resources/Resources" if mac else app
 art = resources / "Onboarding"
 source = Path(__file__).resolve().parents[1] / "Sources/PulseCanvas/Resources/Onboarding"
 expected = {p.name for p in source.glob("*.png")}
-assert expected == {"welcome.png", "visuals.png", "studio.png", "share.png", "support.png", "logo.png"}
+assert expected == {"welcome.png", "visuals.png", "studio.png", "share.png", "logo.png"}
 assert {p.name for p in art.iterdir()} == expected
 for name in expected:
     data = (art / name).read_bytes()

@@ -149,12 +149,6 @@
 			"path" = "Sources/PulseCanvas/SecurityScopedAccess.swift";
 			"sourceTree" = "<group>";
 		};
-		"E55D030A48044A68741CD7E3" = {
-			"isa" = "PBXFileReference";
-			"lastKnownFileType" = "sourcecode.swift";
-			"path" = "Sources/PulseCanvas/CreatorEngagement.swift";
-			"sourceTree" = "<group>";
-		};
 		"AEB3E1F4EFCEE89846DDB6F1" = {
 			"isa" = "PBXFileReference";
 			"lastKnownFileType" = "sourcecode.swift";
@@ -353,7 +347,6 @@
 				"C2CBF2E084321F2ECA296112",
 				"4C15E8BE8F01FC4E793E0EE1",
 				"CB8C52BD5C2A06B60EC6768B",
-				"E55D030A48044A68741CD7E3",
 				"AEB3E1F4EFCEE89846DDB6F1",
 				"89C50894961A786737934E7B",
 				"CD0B7AD613C4E32D4FA778B6",
@@ -494,10 +487,6 @@
 			"isa" = "PBXBuildFile";
 			"fileRef" = "CB8C52BD5C2A06B60EC6768B";
 		};
-		"F6FCE060BF290ECA844D9D14" = {
-			"isa" = "PBXBuildFile";
-			"fileRef" = "E55D030A48044A68741CD7E3";
-		};
 		"751BBC7AFA2EC0105700402A" = {
 			"isa" = "PBXBuildFile";
 			"fileRef" = "AEB3E1F4EFCEE89846DDB6F1";
@@ -586,7 +575,6 @@
 				"711C0F30FD1616D636AA2959",
 				"31AACDF3704BA6FDA1C24B2F",
 				"DE69E89DD3EEAAD604860B0B",
-				"F6FCE060BF290ECA844D9D14",
 				"751BBC7AFA2EC0105700402A",
 				"5D40AE704E511176C5DF5A8E",
 				"9B9C7F1384F6883379FC34D3",

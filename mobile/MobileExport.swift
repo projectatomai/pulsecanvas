@@ -53,9 +53,7 @@ struct MobileExport: View {
                 request = nil
                 if let result {
                     switch result {
-                    case .success:
-                        saved = true
-                        if let id = exporter.successfulSaveID { editor.engagement.videoSaved(id: id) }
+                    case .success: saved = true
                     case .failure(let failure): error = failure.localizedDescription
                     }
                 }
@@ -111,7 +109,6 @@ struct MobileAbout: View {
             Section {
                 Text("PulseCanvas Studio").font(.title2.bold())
                 Text("Music into moving visuals. Free to use, with no account or subscription.")
-                Text("A Project ATOM project").foregroundStyle(.secondary)
             }
             Section("Onboarding") {
                 Button("Welcome to PulseCanvas Studio", systemImage: "sparkles") {
@@ -128,9 +125,6 @@ struct MobileAbout: View {
                 CloudSyncView(prepare: { editor.radio.leave(); editor.audio.pause() }, openProject: { data in
                     Task { await editor.openProject(data) }
                 }).disabled(editor.loading || editor.exporter.isExporting)
-            }
-            Section("Support PulseCanvas") {
-                MobileSupportLinks(engagement: editor.engagement)
             }
             Section("Legal & Credits") {
                 Text("First-party source is open source and public domain (Unlicense). Third-party assets keep their separate terms. Native Metal effects only; no projectM engine or external preset pack is included.")

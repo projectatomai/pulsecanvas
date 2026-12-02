@@ -47,6 +47,10 @@ modify the website or submit an App Store release:
 ./scripts/release-direct-dmg.sh "$NOTARYTOOL_PROFILE"
 ```
 
+Or notarize with an existing App Store Connect API key: set `APPLE_API_KEY` (the
+private key path), `APPLE_API_KEY_ID` and `APPLE_API_ISSUER`, then pass `api-key`
+instead of a profile name.
+
 `DIRECT_APP` can point to an already-built, signed app. `DIRECT_DMG` can choose a
 fresh output path; existing DMGs are never overwritten. `DMG_PYTHON` can select
 another Python 3.12 environment with the exact pinned packages. The default output

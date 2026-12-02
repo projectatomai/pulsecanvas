@@ -29,7 +29,7 @@ enum PulseCanvasOnboarding {
         #if DEBUG
         let args = ProcessInfo.processInfo.arguments
         if let index = args.firstIndex(of: "-PCOnboardingStep"), args.indices.contains(index + 1) {
-            return min(4, max(0, Int(args[index + 1]) ?? 0))
+            return min(PulseCanvasOnboardingView.lastStep, max(0, Int(args[index + 1]) ?? 0))
         }
         #endif
         return 0
@@ -100,10 +100,10 @@ struct PulseCanvasOnboardingView: View {
     @State private var step: Int
     init(initialStep: Int = PulseCanvasOnboarding.initialStep, finish: @escaping () -> Void) {
         self.finish = finish
-        _step = State(initialValue: min(4, max(0, initialStep)))
+        _step = State(initialValue: min(Self.lastStep, max(0, initialStep)))
     }
-    @StateObject private var engagement = CreatorEngagement()
-    @Environment(\.openURL) private var openURL
+    static let pageCount = 4
+    static let lastStep = pageCount - 1
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ScaledMetric(relativeTo: .largeTitle) private var titleSize = 42
     @ScaledMetric(relativeTo: .largeTitle) private var tabletTitleSize = 56
@@ -116,9 +116,9 @@ struct PulseCanvasOnboardingView: View {
     private let ink = Color.white
     private var names: [String] {
         [String(localized: "Welcome"), String(localized: "Visualizers"), String(localized: "Studio"),
-         String(localized: "Play & share"), String(localized: "Support")]
+         String(localized: "Play & share")]
     }
-    private let assets = ["welcome", "visuals", "studio", "share", "support"]
+    private let assets = ["welcome", "visuals", "studio", "share"]
     #if os(iOS)
     private let locksTextPositions = true
     #else
@@ -130,13 +130,12 @@ struct PulseCanvasOnboardingView: View {
         case 1: return String(localized: "Find a look.\nMake it yours.")
         case 2:
             return String(localized: "Give your song\na visual story.")
-        case 3:
+        default:
             #if os(visionOS)
             return String(localized: "Make room\nfor your music.")
             #else
             return String(localized: "From your canvas\nto any screen.")
             #endif
-        default: return String(localized: "Free to create.\nShared by you.")
         }
     }
     private func subtitle(for step: Int) -> String {
@@ -145,13 +144,12 @@ struct PulseCanvasOnboardingView: View {
         case 1: return String(localized: "Explore the visualizer library, save your favorites, and shape the colors and motion to suit your music.")
         case 2:
             return String(localized: "Choose music or import a soundtrack. Studio finds the beat so your scenes can change with the song.")
-        case 3:
+        default:
             #if os(visionOS)
             return String(localized: "Open the immersive screen to surround yourself with the visuals, or export your Studio project as an MP4.")
             #else
             return String(localized: "Enjoy your visuals full screen, or export an MP4 with your soundtrack, ready to save and share.")
             #endif
-        default: return String(localized: "Every feature is free, with no account or subscription. Share PulseCanvas or leave a rating to help more people find it.")
         }
     }
     private func lessons(for step: Int) -> [(String, String, String)] {
@@ -163,7 +161,7 @@ struct PulseCanvasOnboardingView: View {
         case 2:
             return [("rectangle.stack", String(localized: "Build scenes in Studio"), String(localized: "Choose a visualizer and a bar length for each scene.")),
                     ("shuffle", String(localized: "Try a new sequence"), String(localized: "Randomize the timeline, then fine-tune your favorite moments."))]
-        case 3:
+        default:
             #if os(visionOS)
             return [("vision.pro", String(localized: "Open the immersive screen"), String(localized: "Choose Hide room for full immersion before entering.")),
                     ("film", String(localized: "Save your creation"), String(localized: "Export MP4 renders the Studio timeline with your soundtrack."))]
@@ -174,7 +172,6 @@ struct PulseCanvasOnboardingView: View {
             return [("arrow.up.left.and.arrow.down.right", String(localized: "Open full-screen viewing"), String(localized: "Tap to reveal the controls while you listen.")),
                     ("film", String(localized: "Export your video"), String(localized: "Open Project actions → Export MP4. Render, then Save video to Files."))]
             #endif
-        default: return []
         }
     }
     var body: some View {
@@ -310,16 +307,12 @@ struct PulseCanvasOnboardingView: View {
                     .accessibilityIdentifier("onboardingSubtitle")
             }
             #if os(iOS)
-            ZStack(alignment: .topLeading) {
-                VStack(alignment: .leading, spacing: compact ? 12 : 18) {
-                    ForEach(0..<2) { row in
-                        copySection(steps: 0..<4) { index in
-                            lessonRow(lessons(for: index)[row], compact: compact, largeTablet: largeTablet)
-                        }.accessibilityIdentifier("onboardingLesson\(row)")
-                    }
-                }.accessibilityHidden(step == 4)
-                if step == 4 { support(largeTablet: largeTablet) }
-                else { support(largeTablet: largeTablet).hidden().accessibilityHidden(true) }
+            VStack(alignment: .leading, spacing: compact ? 12 : 18) {
+                ForEach(0..<2) { row in
+                    copySection { index in
+                        lessonRow(lessons(for: index)[row], compact: compact, largeTablet: largeTablet)
+                    }.accessibilityIdentifier("onboardingLesson\(row)")
+                }
             }
             #else
             copySection { index in
@@ -328,32 +321,27 @@ struct PulseCanvasOnboardingView: View {
             #endif
         }.frame(maxWidth: locksTextPositions ? .infinity : nil, alignment: .topLeading)
     }
-    @ViewBuilder private func copySection<Content: View>(steps: Range<Int> = 0..<5, @ViewBuilder content: @escaping (Int) -> Content) -> some View {
+    @ViewBuilder private func copySection<Content: View>(@ViewBuilder content: @escaping (Int) -> Content) -> some View {
         #if os(iOS)
         // Reserve the largest section across all slides in this layout pass.
         // Titles, descriptions and details therefore keep the same top/left
         // origins, including after rotation and Dynamic Type changes.
         ZStack(alignment: .topLeading) {
             ZStack(alignment: .topLeading) {
-                ForEach(steps, id: \.self) { index in
+                ForEach(0..<Self.pageCount, id: \.self) { index in
                     content(index).hidden()
                 }
             }.accessibilityElement(children: .ignore).accessibilityHidden(true)
-            if steps.contains(step) {
-                content(step)
-            }
+            content(step)
         }.frame(maxWidth: .infinity, alignment: .topLeading)
         #else
         content(step)
         #endif
     }
     @ViewBuilder private func details(for step: Int, compact: Bool) -> some View {
-        if step == 4 { support() }
-        else {
-            VStack(alignment: .leading, spacing: compact ? 12 : 18) {
-                ForEach(lessons(for: step), id: \.0) { lesson in
-                    lessonRow(lesson, compact: compact)
-                }
+        VStack(alignment: .leading, spacing: compact ? 12 : 18) {
+            ForEach(lessons(for: step), id: \.0) { lesson in
+                lessonRow(lesson, compact: compact)
             }
         }
     }
@@ -368,22 +356,6 @@ struct PulseCanvasOnboardingView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }.accessibilityElement(children: .combine)
-    }
-    private func support(largeTablet: Bool = false) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            ShareLink(item: PulseCanvasCommunity.website) {
-                Label("Share PulseCanvas", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
-            }.buttonStyle(OnboardingButtonStyle(primary: false, fontSize: largeTablet ? tabletLessonTitleSize : nil))
-                .simultaneousGesture(TapGesture().onEnded { engagement.recordClick(.share) })
-                .accessibilityIdentifier("onboardingShare")
-            Button {
-                engagement.recordClick(.review); openURL(PulseCanvasCommunity.review)
-            } label: { Label("Rate on the App Store", systemImage: "star").frame(maxWidth: .infinity) }
-                .buttonStyle(OnboardingButtonStyle(primary: false, fontSize: largeTablet ? tabletLessonTitleSize : nil)).accessibilityIdentifier("onboardingRate")
-            Text("Find onboarding and support again in Settings.")
-                .font(largeTablet ? .system(size: tabletNoteSize) : .footnote).foregroundStyle(ink.opacity(0.92))
-                .fixedSize(horizontal: false, vertical: true)
-        }
     }
     @ViewBuilder private func footer(wide: Bool, short: Bool) -> some View {
         if short {
@@ -401,16 +373,16 @@ struct PulseCanvasOnboardingView: View {
     private func progress(compact: Bool) -> some View {
         HStack(spacing: 7) {
             if !compact {
-                ForEach(0..<5) { index in
+                ForEach(0..<Self.pageCount, id: \.self) { index in
                     Capsule().fill(index == step ? accent : ink.opacity(0.18))
                         .frame(width: index == step ? 26 : 7, height: 6)
                 }
             }
-            Text("\(step + 1) of 5 · \(names[step])").font(.caption)
+            Text("\(step + 1) of \(Self.pageCount) · \(names[step])").font(.caption)
                 .foregroundStyle(ink.opacity(0.92)).padding(.leading, 7)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Step \(step + 1) of 5, \(names[step])")
+        .accessibilityLabel("Step \(step + 1) of \(Self.pageCount), \(names[step])")
         .accessibilityIdentifier("onboardingProgress")
         .accessibilityHint("Adjust to move between onboarding pages")
         .accessibilityAdjustableAction { direction in
@@ -429,10 +401,10 @@ struct PulseCanvasOnboardingView: View {
                     .accessibilityIdentifier("onboardingBack")
             }
             Button {
-                if step == 4 { finish() } else { changeStep(step + 1) }
+                if step == Self.lastStep { finish() } else { changeStep(step + 1) }
             } label: {
                 HStack(spacing: 12) {
-                    Text(step == 4 ? startTitle : "Continue").lineLimit(1).minimumScaleFactor(0.7)
+                    Text(step == Self.lastStep ? startTitle : "Continue").lineLimit(1).minimumScaleFactor(0.7)
                     Image(systemName: "arrow.right")
                 }.frame(maxWidth: .infinity)
             }.buttonStyle(OnboardingButtonStyle(primary: true)).accessibilityIdentifier("onboardingContinue")

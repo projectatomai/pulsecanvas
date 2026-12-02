@@ -155,12 +155,6 @@
 			"path" = "Sources/PulseCanvas/SecurityScopedAccess.swift";
 			"sourceTree" = "<group>";
 		};
-		"E55D030A48044A68741CD7E3" = {
-			"isa" = "PBXFileReference";
-			"lastKnownFileType" = "sourcecode.swift";
-			"path" = "Sources/PulseCanvas/CreatorEngagement.swift";
-			"sourceTree" = "<group>";
-		};
 		"7E1F3D8976A0AE0EF6B1CFC0" = {
 			"isa" = "PBXFileReference";
 			"lastKnownFileType" = "sourcecode.swift";
@@ -219,12 +213,6 @@
 			"isa" = "PBXFileReference";
 			"lastKnownFileType" = "sourcecode.swift";
 			"path" = "mobile/MobileRadio.swift";
-			"sourceTree" = "<group>";
-		};
-		"6F43841DEACB50A790819812" = {
-			"isa" = "PBXFileReference";
-			"lastKnownFileType" = "sourcecode.swift";
-			"path" = "mobile/MobileSupport.swift";
 			"sourceTree" = "<group>";
 		};
 		"5012E6D93EFF080A93D6EDCE" = {
@@ -354,7 +342,6 @@
 				"C2CBF2E084321F2ECA296112",
 				"4C15E8BE8F01FC4E793E0EE1",
 				"CB8C52BD5C2A06B60EC6768B",
-				"E55D030A48044A68741CD7E3",
 				"7E1F3D8976A0AE0EF6B1CFC0",
 				"CED40C63C78F355A3E299D3F",
 				"C206A182BBE4A737E9AD134E",
@@ -365,7 +352,6 @@
 				"F4748FB9737120A753F31D62",
 				"0181158CA6D4BB2EF64C0409",
 				"6213414714095BAA46062B29",
-				"6F43841DEACB50A790819812",
 				"5012E6D93EFF080A93D6EDCE",
 				"2E97B00487C11CD7193B0847",
 				"A2C3BDDFC3480F0356F9813B",
@@ -498,10 +484,6 @@
 			"isa" = "PBXBuildFile";
 			"fileRef" = "CB8C52BD5C2A06B60EC6768B";
 		};
-		"F6FCE060BF290ECA844D9D14" = {
-			"isa" = "PBXBuildFile";
-			"fileRef" = "E55D030A48044A68741CD7E3";
-		};
 		"5A9DA0047F539373CD750217" = {
 			"isa" = "PBXBuildFile";
 			"fileRef" = "7E1F3D8976A0AE0EF6B1CFC0";
@@ -542,10 +524,6 @@
 			"isa" = "PBXBuildFile";
 			"fileRef" = "6213414714095BAA46062B29";
 		};
-		"B0706AFDA21F97DCE3E8783C" = {
-			"isa" = "PBXBuildFile";
-			"fileRef" = "6F43841DEACB50A790819812";
-		};
 		"D6813CDC91708163D9F99A01" = {
 			"isa" = "PBXBuildFile";
 			"fileRef" = "5012E6D93EFF080A93D6EDCE";
@@ -583,7 +561,6 @@
 				"711C0F30FD1616D636AA2959",
 				"31AACDF3704BA6FDA1C24B2F",
 				"DE69E89DD3EEAAD604860B0B",
-				"F6FCE060BF290ECA844D9D14",
 				"5A9DA0047F539373CD750217",
 				"97093D2BC86E4D8ABD384FFB",
 				"4E447B62A357FA71945F2C7A",
@@ -594,7 +571,6 @@
 				"5B61321407F395B90905B216",
 				"8B9D882918D7B9C05D5903CF",
 				"F66B0C32CA7E1E36201E42A5",
-				"B0706AFDA21F97DCE3E8783C",
 				"D6813CDC91708163D9F99A01",
 				"C442F06D5FBE68B0E73A2026",
 			);

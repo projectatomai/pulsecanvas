@@ -1,5 +1,4 @@
 import SwiftUI
-import StoreKit
 import UniformTypeIdentifiers
 
 struct VisionStudioView: View {
@@ -9,10 +8,7 @@ struct VisionStudioView: View {
     @Environment(\.dismissImmersiveSpace) private var dismissSpace
     @Environment(\.dismissWindow) private var dismissWindow
     @Environment(\.scenePhase) private var phase
-    @Environment(\.requestReview) private var requestReview
     @Environment(\.pulseCanvasOnboardingActive) private var onboardingActive
-    @StateObject private var engagement = CreatorEngagement(preferences: VisionLaunchOptions.current.uiTesting
-        ? UserDefaults(suiteName: "PulseCanvasUITesting-\(ProcessInfo.processInfo.processIdentifier)")! : .standard)
     @State private var importAudio = false
     @State private var chooseMusic = false
     @State private var importProject = false
@@ -26,12 +22,6 @@ struct VisionStudioView: View {
     @State private var legal = false
     @State private var replayOnboardingAfterSupport = false
     @State private var launchApplied = false
-
-    private var canAskForReview: Bool {
-        engagement.mayPrompt && phase == .active && !exportVideo && !exportProject && !importAudio && !importProject
-            && !locateAudio && !chooseMusic && !showLibrary && !showStyle && !legal && !session.immersiveActive && !session.radioMode
-            && !studio.loading && !studio.transport.playing && studio.message == nil
-    }
 
     var body: some View {
         VStack(spacing: 16) {
@@ -84,24 +74,15 @@ struct VisionStudioView: View {
                 // Finish removing the support sheet before replacing its root view.
                 NotificationCenter.default.post(name: .pulseCanvasOnboarding, object: nil)
             }) {
-                VisionInfoView(engagement: engagement, session: session, close: { legal = false }, replayOnboarding: {
+                VisionInfoView(session: session, close: { legal = false }, replayOnboarding: {
                     replayOnboardingAfterSupport = true
                     legal = false
                 })
             }
-            .sheet(isPresented: $exportVideo) { VisionVideoExportView(studio: studio, engagement: engagement) { exportVideo = false } }
+            .sheet(isPresented: $exportVideo) { VisionVideoExportView(studio: studio) { exportVideo = false } }
             .task { await session.editor.start(); await applyLaunchOptions() }
             // Reconcile saved songs even when the listener stays in Studio.
             .task { await session.radio.refreshFavoriteSongs() }
-            .onChange(of: session.radioMode) { _, active in if active { engagement.radioStarted() } }
-            .task(id: "\(engagement.completedActions)-\(canAskForReview)") {
-                guard canAskForReview else { return }
-                // Never interrupt export, playback, Radio, or immersion; ask Apple once at five.
-                do { try await Task.sleep(for: engagement.promptDelay) } catch { return }
-                guard await CreatorEngagement.isProductionAppStoreInstall() else { return }
-                guard !Task.isCancelled, canAskForReview else { return }
-                if engagement.claimPrompt(isIdle: true) == .review { requestReview() }
-            }
             .task(id: session.radioMode) { if session.radioMode { await session.radio.refreshStations() } }
             .onChange(of: phase) { _, phase in if phase == .background && !session.immersiveActive { session.suspend() } }
             .fileImporter(isPresented: $importAudio, allowedContentTypes: [.audio]) { result in

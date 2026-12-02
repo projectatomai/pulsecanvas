@@ -16,7 +16,7 @@ def ref(path, kind):
 def build(key): return obj('build:' + key, 'PBXBuildFile', fileRef=key)
 shared = ['CloudSyncLedger', 'CloudProjectPackage', 'CloudSyncAppData', 'CloudSyncService', 'CloudSyncView', 'UserBackup', 'UserBackupZIP', 'UserBackupView', 'PulseCanvasOnboarding', 'VisualizerFavoriteGesture', 'VisualPreset', 'VisualPalette', 'OriginalGeometry', 'NativeEffects', 'ProjectMPresets', 'StrobeDetector',
           'VisualizerRenderer', 'AudioAnalysis', 'StudioTimeline', 'VisualizerPoolControls', 'RadioLibrary', 'StudioMusicPicker',
-          'StudioStore', 'SocialExportController', 'SecurityScopedAccess', 'CreatorEngagement', 'AudioController', 'RadioController', 'BundledSoundtrack']
+          'StudioStore', 'SocialExportController', 'SecurityScopedAccess', 'AudioController', 'RadioController', 'BundledSoundtrack']
 sources = ['Sources/PulseCanvas/' + name + '.swift' for name in shared] + ['macOS/BundleResources.swift']
 sources += sorted(str(p.relative_to(root)) for p in (root / 'mobile').glob('*.swift'))
 source_refs = [ref(p, 'sourcecode.swift') for p in sources]
@@ -67,7 +67,7 @@ ui_target = obj('uitests-target', 'PBXNativeTarget', buildConfigurationList=ui_c
     name='PulseCanvasMobileUITests', productName='PulseCanvasMobileUITests', productReference=ui_product,
     productType='com.apple.product-type.bundle.ui-testing')
 project = obj('project', 'PBXProject', attributes={'LastUpgradeCheck': '2700', 'TargetAttributes': {target: {'SystemCapabilities': {'com.apple.iCloud': {'enabled': 1}}}, ui_target: {'TestTargetID': target}}}, buildConfigurationList=configurations('projectConfig'),
-    compatibilityVersion='Xcode 14.0', developmentRegion='en', hasScannedForEncodings=0, knownRegions=['en', 'Base', 'da', 'de', 'es', 'fr', 'it', 'ja', 'ko', 'nb', 'nl', 'pt-BR', 'sv', 'tr', 'vi', 'zh-Hans', 'zh-Hant'],
+    compatibilityVersion='Xcode 14.0', developmentRegion='en', hasScannedForEncodings=0, knownRegions=['en', 'Base'],
     mainGroup=group, productRefGroup=products, projectDirPath='', projectRoot='', targets=[target, ui_target])
 assert project == project_key
 add_zipfoundation(objects, obj, target, project)

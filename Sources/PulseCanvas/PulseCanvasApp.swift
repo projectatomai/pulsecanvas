@@ -1,7 +1,6 @@
 import AppKit
 import AVFoundation
 import Combine
-import StoreKit
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -122,9 +121,6 @@ struct PulseCanvasApp: App {
         .defaultSize(width: 1440, height: 940)
         #endif
         .commands {
-            CommandGroup(after: .help) {
-                Button("Get support") { NSWorkspace.shared.open(PulseCanvasCommunity.support) }
-            }
             CommandGroup(after: .appInfo) {
                 Button("Welcome to PulseCanvas Studio") {
                     audio.pause()
@@ -166,9 +162,6 @@ struct PulseCanvasApp: App {
                         NotificationCenter.default.post(name: .pulseCanvasOnboarding, object: nil)
                     }.accessibilityIdentifier("settingsWelcomePulseCanvas")
                     Text("See the onboarding again, from the beginning.").font(.callout).foregroundStyle(.secondary)
-                }
-                Section("Support PulseCanvas") {
-                    PulseCanvasSupportLinks(engagement: CreatorEngagement.shared)
                 }
                 Section("Your data") {
                     Button("Backup & Restore…", systemImage: "externaldrive") { openWindow(id: "user-backup") }
@@ -229,12 +222,9 @@ struct CreatorView: View {
     @ObservedObject private var presetLibrary = ProjectMPresets.shared
     @State private var showVisualizerBrowser = false
     @State private var showHelp = false
-    @State private var showCommunityInHelp = false
     @State private var showProjectSettings = false
     @State private var showRadio = false
     @State private var showMusicPicker = false
-    @ObservedObject private var engagement = CreatorEngagement.shared
-    @Environment(\.requestReview) private var requestReview
     private let accent = Color(red: 0.95, green: 0.68, blue: 0.55)
     private let background = Color(red: 0.145, green: 0.12, blue: 0.16)
     private let panel = Color(red: 0.20, green: 0.17, blue: 0.22)
@@ -278,29 +268,9 @@ struct CreatorView: View {
                 .frame(width: 670, height: 620)
                 .dismissOnOutsideClick { showMusicPicker = false }
         }
-        .onChange(of: exporter.successfulSaveID) { _, id in
-            if let id { engagement.videoSaved(id: id) }
-        }
         // Reconcile saved songs without opening Radio or starting playback.
         .task { await radio.refreshFavoriteSongs() }
-        .onChange(of: radio.isActive) { _, active in if active { engagement.radioStarted() } }
-        .task(id: promptKey) {
-            guard isIdleForPrompt, engagement.mayPrompt else { return }
-            // Let the saved-video confirmation settle; leaving Radio or exporting cancels the wait.
-            // Only Apple's rating sheet opens on its own; the support card lives in Settings and Help.
-            do { try await Task.sleep(for: engagement.promptDelay) } catch { return }
-            guard await CreatorEngagement.isProductionAppStoreInstall() else { return }
-            guard !Task.isCancelled, isIdleForPrompt else { return }
-            if engagement.claimPrompt(isIdle: true) == .review { requestReview() }
-        }
     }
-
-    private var isIdleForPrompt: Bool {
-        !exporter.isExporting && !radio.isActive && !presentation.isPresented
-            && !showVisualizerBrowser && !showProjectSettings && !showHelp && !showRadio && !showMusicPicker
-    }
-
-    private var promptKey: String { "\(engagement.completedActions)-\(isIdleForPrompt)" }
 
     private var editor: some View {
         GeometryReader { space in
@@ -356,10 +326,6 @@ struct CreatorView: View {
         }
         .sheet(isPresented: $showProjectSettings) { projectSettings.dismissOnOutsideClick { showProjectSettings = false } }
         .sheet(isPresented: $showHelp) {
-            Group {
-            if showCommunityInHelp {
-                CreatorThanksView(engagement: engagement) { showHelp = false }
-            } else {
             VStack(alignment: .leading, spacing: 18) {
                 Text("Create a music visual").font(.title2)
                 Button("Welcome to PulseCanvas Studio") {
@@ -374,23 +340,11 @@ struct CreatorView: View {
                     Text("PulseCanvas processes music and videos locally on your Mac. Radio downloads its catalog and music from the library you choose; the hosting service receives ordinary network requests. Optional iCloud sync uploads your saved projects with their soundtracks, favorites and saved looks to your Apple Account. It is off until you enable it in Settings. Playback, volume, personal Radio albums and access bookmarks stay on this device. The app has no PulseCanvas account, usage analytics or advertising tracking and does not record your microphone. Ordinary project files reference audio; iCloud projects include a separate soundtrack copy.")
                         .font(.callout).foregroundStyle(.secondary)
                 }
-                Button {
-                    engagement.recordClick(.review)
-                    NSWorkspace.shared.open(PulseCanvasCommunity.review)
-                } label: {
-                    Label("Rate on the App Store", systemImage: "star")
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }.buttonStyle(StudioButtonStyle(treatment: .primary))
-                Button("Get support") { NSWorkspace.shared.open(PulseCanvasCommunity.support) }
-                    .buttonStyle(StudioButtonStyle())
-                Button("More Information & Support") { showCommunityInHelp = true }
-                    .buttonStyle(StudioButtonStyle())
                 Button("Legal & Credits") { openWindow(id: "legal-credits") }
                     .buttonStyle(StudioButtonStyle(compact: true))
                 Button("Done") { showHelp = false }.buttonStyle(StudioButtonStyle(treatment: .primary))
             }.padding(30).frame(width: 500)
-            }
-            }.dismissOnOutsideClick { showHelp = false }
+                .dismissOnOutsideClick { showHelp = false }
         }
     }
 
@@ -416,7 +370,7 @@ struct CreatorView: View {
             Button { startExport() } label: { Label("Save video", systemImage: "square.and.arrow.down") }
                 .buttonStyle(StudioButtonStyle(treatment: .primary))
                 .help("Choose a destination and save your video as an MP4")
-            Button { showCommunityInHelp = false; showHelp = true } label: {
+            Button { showHelp = true } label: {
                 Image(systemName: "questionmark").font(.system(size: 17, weight: .semibold))
             }
                 .buttonStyle(StudioButtonStyle(circular: true))

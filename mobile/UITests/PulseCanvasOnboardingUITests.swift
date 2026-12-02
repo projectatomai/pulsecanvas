@@ -3,15 +3,16 @@ import XCTest
 final class PulseCanvasOnboardingUITests: XCTestCase {
     override func setUp() { continueAfterFailure = false; executionTimeAllowance = 180 }
 
-    @MainActor func testSupportPageOffersShareAndRatingOnly() throws {
+    @MainActor func testLastPageHasNoRatingOrSharingPrompt() throws {
         let app = XCUIApplication()
-        app.launchArguments = ["-PCMobileQA", "-PCOnboardingQA", "-PCOnboardingStep", "4"]
+        app.launchArguments = ["-PCMobileQA", "-PCOnboardingQA", "-PCOnboardingStep", "3"]
         app.launch()
-        XCTAssertTrue(app.buttons["onboardingShare"].waitForExistence(timeout: 30))
-        XCTAssertTrue(app.buttons["onboardingRate"].exists)
-        XCTAssertFalse(app.buttons["onboardingCoffee"].exists)
+        XCTAssertTrue(app.buttons["onboardingContinue"].waitForExistence(timeout: 30))
+        XCTAssertTrue(app.otherElements["onboardingProgress"].label.contains("Step 4 of 4"))
+        XCTAssertFalse(app.buttons["onboardingShare"].exists)
+        XCTAssertFalse(app.buttons["onboardingRate"].exists)
         let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        shot.name = "PulseCanvas-onboarding-support"
+        shot.name = "PulseCanvas-onboarding-last-page"
         shot.lifetime = .keepAlways; add(shot)
     }
 
@@ -36,8 +37,8 @@ final class PulseCanvasOnboardingUITests: XCTestCase {
             let titleOrigin = title.frame.origin
             let subtitleOrigin = subtitle.frame.origin
             let buttonOrigin = app.buttons["onboardingContinue"].frame.origin
-            for step in 1...5 {
-                expectation(for: NSPredicate(format: "label BEGINSWITH %@", "Step \(step) of 5"), evaluatedWith: progress)
+            for step in 1...4 {
+                expectation(for: NSPredicate(format: "label BEGINSWITH %@", "Step \(step) of 4"), evaluatedWith: progress)
                 waitForExpectations(timeout: 5)
                 XCTAssertEqual(title.frame.minX, titleOrigin.x, accuracy: 1)
                 XCTAssertEqual(title.frame.minY, titleOrigin.y, accuracy: 1)
@@ -56,11 +57,11 @@ final class PulseCanvasOnboardingUITests: XCTestCase {
                 attachment.name = "Onboarding-aligned-\(landscape ? "landscape" : "portrait")-\(step)"
                 attachment.lifetime = .keepAlways
                 add(attachment)
-                if step < 5 { title.swipeLeft() }
+                if step < 4 { title.swipeLeft() }
             }
-            for step in (1...4).reversed() {
+            for step in (1...3).reversed() {
                 title.swipeRight()
-                expectation(for: NSPredicate(format: "label BEGINSWITH %@", "Step \(step) of 5"), evaluatedWith: progress)
+                expectation(for: NSPredicate(format: "label BEGINSWITH %@", "Step \(step) of 4"), evaluatedWith: progress)
                 waitForExpectations(timeout: 5)
             }
         }
@@ -68,13 +69,13 @@ final class PulseCanvasOnboardingUITests: XCTestCase {
 
     @MainActor func testSwipingOverContinueDoesNotFinishOnboarding() {
         let app = XCUIApplication()
-        app.launchArguments = ["-PCMobileQA", "-PCOnboardingQA", "-PCOnboardingStep", "4"]
+        app.launchArguments = ["-PCMobileQA", "-PCOnboardingQA", "-PCOnboardingStep", "3"]
         app.launch()
         let next = app.buttons["onboardingContinue"]
         XCTAssertTrue(next.waitForExistence(timeout: 30))
         next.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5))
             .press(forDuration: 0.05, thenDragTo: next.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5)))
-        XCTAssertTrue(app.otherElements["onboardingProgress"].label.contains("Step 5 of 5"))
+        XCTAssertTrue(app.otherElements["onboardingProgress"].label.contains("Step 4 of 4"))
         next.tap()
         XCTAssertTrue(app.buttons["mobileLibraryButton"].waitForExistence(timeout: 30))
     }
@@ -90,7 +91,7 @@ final class PulseCanvasOnboardingUITests: XCTestCase {
         let page = app.staticTexts["onboardingTitle"]
         XCTAssertTrue(page.exists)
         func expectStep(_ step: Int) {
-            let expected = NSPredicate(format: "label BEGINSWITH %@", "Step \(step) of 5")
+            let expected = NSPredicate(format: "label BEGINSWITH %@", "Step \(step) of 4")
             let change = expectation(for: expected, evaluatedWith: progress)
             wait(for: [change], timeout: 5)
             XCTAssertEqual(app.scrollViews.count, 0)
@@ -113,21 +114,20 @@ final class PulseCanvasOnboardingUITests: XCTestCase {
         expectStep(2)
         page.swipeRight()
         expectStep(1)
-        for step in 2...5 {
+        for step in 2...4 {
             page.swipeLeft()
             expectStep(step)
         }
-        XCTAssertTrue(app.buttons["onboardingRate"].isHittable)
         page.swipeLeft()
-        expectStep(5)
+        expectStep(4)
         let attachment = XCTAttachment(screenshot: app.screenshot())
-        attachment.name = "Onboarding-swipe-to-support"
+        attachment.name = "Onboarding-swipe-to-last-page"
         attachment.lifetime = .keepAlways
         add(attachment)
         page.swipeRight()
-        expectStep(4)
+        expectStep(3)
         app.buttons["onboardingContinue"].tap()
-        expectStep(5)
+        expectStep(4)
         app.buttons["onboardingContinue"].tap()
         XCTAssertTrue(app.buttons["mobileLibraryButton"].waitForExistence(timeout: 30))
     }
@@ -160,21 +160,20 @@ final class PulseCanvasOnboardingUITests: XCTestCase {
         let next = app.buttons["onboardingContinue"]
         XCTAssertTrue(next.waitForExistence(timeout: 30))
         XCTAssertFalse(app.buttons["mobileLibraryButton"].exists, "The editor must stay out of onboarding")
-        for step in 1...5 {
+        for step in 1...4 {
             XCTAssertTrue(next.isHittable)
             XCTAssertEqual(app.scrollViews.count, 0, "Onboarding must fit without scrolling")
             XCTAssertTrue(app.buttons["onboardingSkip"].isHittable)
-            XCTAssertTrue(app.otherElements["onboardingProgress"].label.contains("Step \(step) of 5"))
+            XCTAssertTrue(app.otherElements["onboardingProgress"].label.contains("Step \(step) of 4"))
             let attachment = XCTAttachment(screenshot: app.screenshot())
             attachment.name = "Onboarding-\(step)"
             attachment.lifetime = .keepAlways
             add(attachment)
-            if step < 5 { next.tap() }
+            if step < 4 { next.tap() }
         }
-        XCTAssertTrue(app.buttons["onboardingRate"].isHittable)
         XCTAssertEqual(app.scrollViews.count, 0, "Every onboarding page must fit without scrolling")
         app.buttons["onboardingBack"].tap()
-        XCTAssertTrue(app.otherElements["onboardingProgress"].label.contains("Step 4 of 5"))
+        XCTAssertTrue(app.otherElements["onboardingProgress"].label.contains("Step 3 of 4"))
         next.tap()
         next.tap()
         XCTAssertTrue(app.buttons["mobileLibraryButton"].waitForExistence(timeout: 90))
@@ -187,14 +186,14 @@ final class PulseCanvasOnboardingUITests: XCTestCase {
         XCTAssertTrue(welcome.waitForExistence(timeout: 10))
         welcome.tap()
         XCTAssertTrue(next.waitForExistence(timeout: 15))
-        XCTAssertTrue(app.otherElements["onboardingProgress"].label.contains("Step 1 of 5"))
+        XCTAssertTrue(app.otherElements["onboardingProgress"].label.contains("Step 1 of 4"))
         app.buttons["onboardingSkip"].tap()
         XCTAssertTrue(app.buttons["mobileLibraryButton"].waitForExistence(timeout: 30))
     }
 
     @MainActor func testLandscapeAndLargeTextKeepActionsReachable() throws {
         let app = XCUIApplication()
-        app.launchArguments = ["-PCMobileQA", "-PCOnboardingQA", "-PCOnboardingStep", "4", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        app.launchArguments = ["-PCMobileQA", "-PCOnboardingQA", "-PCOnboardingStep", "3", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
         XCUIDevice.shared.orientation = .landscapeLeft
         defer { XCUIDevice.shared.orientation = .portrait }
         app.launch()

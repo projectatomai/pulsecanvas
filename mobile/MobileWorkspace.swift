@@ -1,5 +1,4 @@
 import SwiftUI
-import StoreKit
 import UniformTypeIdentifiers
 import UIKit
 
@@ -32,9 +31,7 @@ struct MobileWorkspace: View {
     @ObservedObject var studio: StudioStore
     @ObservedObject var audio: AudioController
     @ObservedObject var radio: RadioController
-    @ObservedObject var engagement: CreatorEngagement
     @ObservedObject private var library = ProjectMPresets.shared
-    @Environment(\.requestReview) private var requestReview
     @Environment(\.scenePhase) private var phase
     @State private var sheet: MobileSheet?
     @State private var audioPicker = false
@@ -45,12 +42,7 @@ struct MobileWorkspace: View {
 
     init(editor: MobileEditor) {
         self.editor = editor; studio = editor.studio; audio = editor.audio
-        radio = editor.radio; engagement = editor.engagement
-    }
-    /// Never ask while saving, presenting, playing, or over another sheet.
-    private var isIdleForPrompt: Bool {
-        sheet == nil && phase == .active && !editor.presenting && !audio.isPlaying && !editor.loading
-            && editor.message == nil && !editor.exporter.isExporting
+        radio = editor.radio
     }
     var body: some View {
         GeometryReader { geometry in
@@ -85,14 +77,6 @@ struct MobileWorkspace: View {
             .background(MobileTheme.background).tint(MobileTheme.accent)
         }
         .task { await editor.radio.refreshFavoriteSongs() }
-        .task(id: "\(engagement.completedActions)-\(isIdleForPrompt)") {
-            guard isIdleForPrompt, engagement.mayPrompt else { return }
-            // iPhone and iPad ask Apple's rating sheet once, after five saved videos.
-            do { try await Task.sleep(for: engagement.promptDelay) } catch { return }
-            guard await CreatorEngagement.isProductionAppStoreInstall() else { return }
-            guard !Task.isCancelled, isIdleForPrompt else { return }
-            if engagement.claimPrompt(isIdle: true) == .review { requestReview() }
-        }
         .onChange(of: phase) { _, value in editor.setForeground(value == .active, inBackground: value == .background) }
         .sheet(item: $sheet) { item in
             NavigationStack {
