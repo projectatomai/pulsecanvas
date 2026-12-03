@@ -20,6 +20,12 @@ Free app · Open source, public domain (Unlicense) · Two Mac editions · Beat-a
 
 Want to help build, test, or document the app? Read the [contribution guide](CONTRIBUTING.md).
 
+## Language: Rust first
+
+Rust is our programming language of choice across all of our products, this one included. New apps, features, tools, services and firmware are written in Rust. Web pages may use HTML, CSS and JavaScript where a browser needs them, with Rust compiled to WebAssembly where it fits. Do not start new work in Swift or any other platform-only language.
+
+Status: This app is written in Swift today. It is a candidate to port to Rust. Keep the working Swift code running until the port is planned; don't rewrite it piecemeal.
+
 ## Give your music something to look like
 
 A tunnel that pulls you into the next drop. Liquid folds that ripple with the rhythm. A field of glowing particles that comes alive as the track builds.

@@ -33,3 +33,7 @@ Apple TV development was discontinued by the owner on October 31, 2026. Do not
 recreate a tvOS target or include Apple TV in future builds or release work.
 Supported app targets are macOS, iOS/iPadOS (including Duo), and visionOS.
 Historical release records may still describe the retired Apple TV prototype.
+
+## Rust first (hard rule)
+
+Rust is our programming language of choice across all of our products, this one included. New apps, features, tools, services and firmware are written in Rust. Web pages may use HTML, CSS and JavaScript where a browser needs them, with Rust compiled to WebAssembly where it fits. Do not start new work in Swift or any other platform-only language. See the README's "Language: Rust first" section for this repo's status.
